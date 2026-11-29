@@ -24,7 +24,7 @@ pipeline {
             bat "docker rm -f app_node18 2>nul || ver > nul"
             bat "docker run -d --name app_node18 -p 3018:%PORT% %IMAGE%:node18-%BUILD_NUMBER%"
             bat "ping -n 4 127.0.0.1 > nul"
-            bat "bash scripts/smoke_test.sh http://localhost:3018 > reports\\smoke-node18.txt"
+            bat "bash scripts/smoke_test.sh http://localhost:3018/health > reports\\smoke-node18.txt"
           }
         }
         stage('Node 20') {
@@ -33,7 +33,7 @@ pipeline {
             bat "docker rm -f app_node20 2>nul || ver > nul"
             bat "docker run -d --name app_node20 -p 3020:%PORT% %IMAGE%:node20-%BUILD_NUMBER%"
             bat "ping -n 4 127.0.0.1 > nul"
-            bat "bash scripts/smoke_test.sh http://localhost:3020 > reports\\smoke-node20.txt"
+            bat "bash scripts/smoke_test.sh http://localhost:3020/health > reports\\smoke-node20.txt"
           }
         }
       }
