@@ -30,7 +30,7 @@ pipeline {
     }
     stage('Smoke Test') {
       steps {
-        bat "bash scripts/smoke_test.sh http://localhost:3030/health > reports\\smoke-pr.txt"
+        bat "bash scripts/smoke_test.sh http://localhost:3030/healthx > reports\\smoke-pr.txt"
       }
     }
     stage('Archive Artifacts') {
