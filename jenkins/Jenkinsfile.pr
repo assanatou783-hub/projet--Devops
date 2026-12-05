@@ -40,8 +40,10 @@ pipeline {
       }
     }
   }
-  post {
+    post {
     always {
+      bat 'docker logs app_pr > reports\\build-pr.log 2>&1 || ver > nul'
+      archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true, fingerprint: true
       bat 'docker rm -f app_pr 2>nul || ver > nul'
     }
     success { echo 'PR: Passed' }
